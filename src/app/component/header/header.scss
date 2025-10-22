@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+ /* Navbar Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        header {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+
+            &.scrolled {
+                padding: 1rem 5%;
+                background: rgba(10, 14, 39, 0.95);
+            }
+
+            .nav-container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                max-width: 1400px;
+                margin: 0 auto;
+
+                .logo {
+                    font-size: 1.8rem;
+                    font-weight: 700;
+                    background: linear-gradient(90deg, #6366f1, #a855f7);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    cursor: pointer;
+                    transition: transform 0.3s ease;
+
+                    &:hover {
+                        transform: scale(1.05);
+                    }
+                }
+
+                .nav-links {
+                    display: flex;
+                    gap: 2.5rem;
+                    list-style: none;
+
+                    li a {
+                        color: #cbd5e1;
+                        text-decoration: none;
+                        font-weight: 500;
+                        transition: all 0.3s ease;
+                        position: relative;
+
+                        &::after {
+                            content: '';
+                            position: absolute;
+                            bottom: -5px;
+                            left: 0;
+                            width: 0;
+                            height: 2px;
+                            background: linear-gradient(90deg, #6366f1, #a855f7);
+                            transition: width 0.3s ease;
+                        }
+
+                        &:hover {
+                            color: #ffffff;
+
+                            &::after {
+                                width: 100%;
+                            }
+                        }
+                    }
+                }
+
+                .cta-btn {
+                    padding: 0.8rem 2rem;
+                    background: linear-gradient(90deg, #6366f1, #a855f7);
+                    border: none;
+                    border-radius: 8px;
+                    color: white;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+
+                    &:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 6px 25px rgba(99, 102, 241, 0.5);
+                    }
+                }
+            }
+        }
+		
